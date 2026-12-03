@@ -6,7 +6,7 @@
  * Description: Run local OpenAI-compatible servers (LM Studio, Ollama, vLLM, etc.) with the WordPress AI Client.
  * Requires at least: 7.0
  * Requires PHP: 7.4
- * Version: 1.0.2
+ * Version: 1.0.3
  * Author: George Stephanis
  * Author URI: https://georgestephanis.wordpress.com
  * License: GPL-2.0-or-later
@@ -27,7 +27,7 @@ if (!defined('ABSPATH')) {
     return;
 }
 
-const VERSION = '1.0.2';
+const VERSION = '1.0.3';
 
 require_once __DIR__ . '/includes/autoload.php';
 

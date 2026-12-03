@@ -4,7 +4,7 @@ Tags: ai, ollama, openai, llm, local ai
 Requires at least: 7.0
 Tested up to: 7.0
 Requires PHP: 7.4
-Stable tag: 1.0.2
+Stable tag: 1.0.3
 License: GPL-2.0-or-later
 License URI: https://spdx.org/licenses/GPL-2.0-or-later.html
 
@@ -79,8 +79,11 @@ The Ollama, vLLM, and LM Studio brand icons shown when a server is detected are 
 
 == Changelog ==
 
-= 1.0.2 =
+= 1.0.3 =
 * Fix: filter callbacks that forget to return a value no longer break requests. The request data, request headers, model options and model capabilities filters now fall back to the unfiltered value.
+
+= 1.0.2 =
+* Mislabeled release: contains the same code as 1.0.1. Update to 1.0.3.
 
 = 1.0.1 =
 * Fix: the `connectors_ai_openai_compatible_servers_request_data` filter now receives the model ID instead of `null`, and requests no longer log an "Undefined property" warning.
@@ -90,8 +93,8 @@ The Ollama, vLLM, and LM Studio brand icons shown when a server is detected are 
 
 == Upgrade Notice ==
 
-= 1.0.2 =
-Guards against filter callbacks that break the request body.
+= 1.0.3 =
+Guards against filter callbacks that break requests. Replaces 1.0.2, which shipped without this fix.
 
 = 1.0.1 =
 Fixes a PHP warning on every text-generation request.
