@@ -144,7 +144,7 @@ class OpenAiCompatibleServersTextGenerationModel extends AbstractOpenAiCompatibl
             /**
              * Filters the completions request data before it is sent to the inference server.
              *
-             * Return an array, or a string to send as the raw (pre-encoded) body. Any other
+             * Return an array, or a non-empty string to send as the raw (pre-encoded) body. Any other
              * value is ignored and the unfiltered payload is sent.
              *
              * @since 1.0.0
@@ -158,7 +158,7 @@ class OpenAiCompatibleServersTextGenerationModel extends AbstractOpenAiCompatibl
                 $this->metadata()->getId()
             );
             // A callback that forgets to return would otherwise send an empty body.
-            if (is_array($filtered) || is_string($filtered)) {
+            if (is_array($filtered) || (is_string($filtered) && '' !== $filtered)) {
                 $data = $filtered;
             }
         }
