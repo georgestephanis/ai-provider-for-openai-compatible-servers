@@ -66,12 +66,15 @@ class OpenAiCompatibleServersTextGenerationModel extends AbstractOpenAiCompatibl
          * @param string $path    The request path (e.g., 'chat/completions').
          * @param string $method  The HTTP method (e.g. 'POST').
          */
-        $headers = apply_filters(
+        $filtered_headers = apply_filters(
             'connectors_ai_openai_compatible_servers_request_headers',
             $headers,
             $path,
             $method->value
         );
+        if (is_array($filtered_headers)) { // Ignore callbacks that forget to return.
+            $headers = $filtered_headers;
+        }
 
         if ('chat/completions' === $path && is_array($data)) {
             // Context Length configures the model's context window, not the output length,
@@ -141,16 +144,23 @@ class OpenAiCompatibleServersTextGenerationModel extends AbstractOpenAiCompatibl
             /**
              * Filters the completions request data before it is sent to the inference server.
              *
+             * Return an array, or a non-empty string to send as the raw (pre-encoded) body. Any other
+             * value is ignored and the unfiltered payload is sent.
+             *
              * @since 1.0.0
              *
              * @param array  $data    The request payload data array.
              * @param string $modelId The model identifier (e.g. qwen3.6-27b).
              */
-            $data = apply_filters(
+            $filtered = apply_filters(
                 'connectors_ai_openai_compatible_servers_request_data',
                 $data,
                 $this->metadata()->getId()
             );
+            // A callback that forgets to return would otherwise send an empty body.
+            if (is_array($filtered) || (is_string($filtered) && '' !== $filtered)) {
+                $data = $filtered;
+            }
         }
 
         $request_options = $this->getRequestOptions();

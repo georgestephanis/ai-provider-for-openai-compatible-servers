@@ -115,6 +115,8 @@ class OpenAiCompatibleServersModelMetadataDirectory extends AbstractOpenAiCompat
                         $model_id,
                         'manual'
                     );
+                    // Ignore callbacks that forget to return; ModelMetadata needs a list.
+                    $model_options = is_array($model_options) ? array_values($model_options) : $options;
 
                     /**
                      * Filters the capabilities supported by a specific OpenAI Compatible model.
@@ -131,6 +133,10 @@ class OpenAiCompatibleServersModelMetadataDirectory extends AbstractOpenAiCompat
                         $model_id,
                         'manual'
                     );
+                    // Ignore callbacks that forget to return; ModelMetadata needs a list.
+                    $model_capabilities = is_array($model_capabilities)
+                        ? array_values($model_capabilities)
+                        : $capabilities;
 
                     $models[$model_id] = new ModelMetadata(
                         $model_id,
@@ -209,6 +215,8 @@ class OpenAiCompatibleServersModelMetadataDirectory extends AbstractOpenAiCompat
                 $modelId,
                 'autodetect'
             );
+            // Ignore callbacks that forget to return; ModelMetadata needs a list.
+            $model_options = is_array($model_options) ? array_values($model_options) : $options;
 
             /**
              * Filters the capabilities supported by a specific OpenAI Compatible model.
@@ -225,6 +233,8 @@ class OpenAiCompatibleServersModelMetadataDirectory extends AbstractOpenAiCompat
                 $modelId,
                 'autodetect'
             );
+            // Ignore callbacks that forget to return; ModelMetadata needs a list.
+            $model_capabilities = is_array($model_capabilities) ? array_values($model_capabilities) : $capabilities;
 
             $models[] = new ModelMetadata(
                 $modelId,
