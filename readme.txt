@@ -61,7 +61,7 @@ No. Requests go only to the server base URL you configure.
 
 This plugin provides several filters for other plugins to dynamically extend its functionality:
 
-* **`connectors_ai_openai_compatible_servers_request_data`**: Filters the completions request body payload before it is sent to the endpoint. Passed arguments: `$data` (array), `$modelId` (string). A non-array return value is ignored.
+* **`connectors_ai_openai_compatible_servers_request_data`**: Filters the completions request body payload before it is sent to the endpoint. Passed arguments: `$data` (array), `$modelId` (string). Return an array (or a pre-encoded string body); anything else is ignored.
 * **`connectors_ai_openai_compatible_servers_request_headers`**: Filters HTTP headers for all request pathways. Passed arguments: `$headers` (array), `$path` (string), `$method` (string).
 * **`connectors_ai_openai_compatible_servers_detect_provider`**: Adds or overrides detection checks when probing server origins. Passed arguments: `$detected_type` (null|string), `$base_url` (string), `$headers` (array), `$probe_args` (array).
 * **`connectors_ai_openai_compatible_servers_model_options`**: Modifies the `SupportedOption` array for a resolved model. Passed arguments: `$options` (array), `$modelId` (string), `$mode` (string: 'manual' or 'autodetect').
@@ -80,7 +80,7 @@ The Ollama, vLLM, and LM Studio brand icons shown when a server is detected are 
 == Changelog ==
 
 = 1.0.2 =
-* Fix: if a `connectors_ai_openai_compatible_servers_request_data` callback returns something other than an array, the unfiltered request is sent instead of an empty body.
+* Fix: filter callbacks that forget to return a value no longer break requests. The request data, request headers, model options and model capabilities filters now fall back to the unfiltered value.
 
 = 1.0.1 =
 * Fix: the `connectors_ai_openai_compatible_servers_request_data` filter now receives the model ID instead of `null`, and requests no longer log an "Undefined property" warning.

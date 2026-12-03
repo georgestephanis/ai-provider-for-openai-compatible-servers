@@ -115,6 +115,9 @@ class OpenAiCompatibleServersModelMetadataDirectory extends AbstractOpenAiCompat
                         $model_id,
                         'manual'
                     );
+                    if (!is_array($model_options)) { // Ignore callbacks that forget to return.
+                        $model_options = $options;
+                    }
 
                     /**
                      * Filters the capabilities supported by a specific OpenAI Compatible model.
@@ -131,6 +134,9 @@ class OpenAiCompatibleServersModelMetadataDirectory extends AbstractOpenAiCompat
                         $model_id,
                         'manual'
                     );
+                    if (!is_array($model_capabilities)) { // Ignore callbacks that forget to return.
+                        $model_capabilities = $capabilities;
+                    }
 
                     $models[$model_id] = new ModelMetadata(
                         $model_id,
@@ -209,6 +215,9 @@ class OpenAiCompatibleServersModelMetadataDirectory extends AbstractOpenAiCompat
                 $modelId,
                 'autodetect'
             );
+            if (!is_array($model_options)) { // Ignore callbacks that forget to return.
+                $model_options = $options;
+            }
 
             /**
              * Filters the capabilities supported by a specific OpenAI Compatible model.
@@ -225,6 +234,9 @@ class OpenAiCompatibleServersModelMetadataDirectory extends AbstractOpenAiCompat
                 $modelId,
                 'autodetect'
             );
+            if (!is_array($model_capabilities)) { // Ignore callbacks that forget to return.
+                $model_capabilities = $capabilities;
+            }
 
             $models[] = new ModelMetadata(
                 $modelId,

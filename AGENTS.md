@@ -69,7 +69,7 @@ There is no PHPUnit suite yet. Manual testing: point the connector at a local se
 The plugin provides several filters for other plugins to dynamically extend its functionality:
 
 - **`connectors_ai_openai_compatible_servers_request_data`**: Filters the completions request body payload before it is sent to the endpoint.
-  - *Parameters:* `$data` (array), `$modelId` (string). A non-array return value is ignored and the unfiltered payload is sent.
+  - *Parameters:* `$data` (array), `$modelId` (string). Return an array, or a string to send as the raw body; anything else is ignored and the unfiltered payload is sent. The other array filters below likewise ignore non-array returns.
 - **`connectors_ai_openai_compatible_servers_request_headers`**: Filters HTTP headers for all request pathways.
   - *Parameters:* `$headers` (array), `$path` (string), `$method` (string).
 - **`connectors_ai_openai_compatible_servers_detect_provider`**: Adds or overrides detection checks when probing server origins.
