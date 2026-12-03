@@ -146,11 +146,15 @@ class OpenAiCompatibleServersTextGenerationModel extends AbstractOpenAiCompatibl
              * @param array  $data    The request payload data array.
              * @param string $modelId The model identifier (e.g. qwen3.6-27b).
              */
-            $data = apply_filters(
+            $filtered = apply_filters(
                 'connectors_ai_openai_compatible_servers_request_data',
                 $data,
                 $this->metadata()->getId()
             );
+            // A callback that forgets to return would otherwise send an empty body.
+            if (is_array($filtered)) {
+                $data = $filtered;
+            }
         }
 
         $request_options = $this->getRequestOptions();
