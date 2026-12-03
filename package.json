@@ -1,6 +1,6 @@
 {
   "name": "ai-provider-for-openai-compatible-servers",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "AI provider to use local OpenAI-compatible servers (Ollama, LM Studio, vLLM, etc.) with the WordPress AI Client.",
   "license": "GPL-2.0-or-later",
   "private": true,
