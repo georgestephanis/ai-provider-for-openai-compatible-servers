@@ -2,9 +2,9 @@
 Contributors: georgestephanis
 Tags: ai, ollama, openai, llm, local ai
 Requires at least: 7.0
-Tested up to: 7.0
+Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.0.3
+Stable tag: 1.1.0
 License: GPL-2.0-or-later
 License URI: https://spdx.org/licenses/GPL-2.0-or-later.html
 
@@ -80,7 +80,7 @@ The Ollama, vLLM, and LM Studio brand icons shown when a server is detected are 
 
 == Changelog ==
 
-= Unreleased =
+= 1.1.0 =
 * New: embedding generation. List your server's embedding models under Advanced Settings.
 * Fix: saving the connector settings now refreshes the model list. On sites with a persistent object cache, the old list used to stay until the cache expired.
 
@@ -97,6 +97,9 @@ The Ollama, vLLM, and LM Studio brand icons shown when a server is detected are 
 * Initial release.
 
 == Upgrade Notice ==
+
+= 1.1.0 =
+Adds embedding generation, and fixes a model list that could stay out of date after saving settings.
 
 = 1.0.3 =
 Guards against filter callbacks that break requests. Replaces 1.0.2, which shipped without this fix.
