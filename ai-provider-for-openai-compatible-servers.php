@@ -300,12 +300,10 @@ function flush_models_cache(): void
         if (!class_exists(AiClient::class)) {
             return;
         }
-        $provider = AiClient::defaultRegistry()->getProvider('openai-compatible-servers');
-        if ($provider) {
-            $directory = $provider::modelMetadataDirectory();
-            if (method_exists($directory, 'invalidateCaches')) {
-                $directory->invalidateCaches();
-            }
+        $provider = AiClient::defaultRegistry()->getProviderClassName('openai-compatible-servers');
+        $directory = $provider::modelMetadataDirectory();
+        if (method_exists($directory, 'invalidateCaches')) {
+            $directory->invalidateCaches();
         }
     } catch (\Throwable $e) {
         // Fail silently.

@@ -82,6 +82,7 @@ The Ollama, vLLM, and LM Studio brand icons shown when a server is detected are 
 
 = Unreleased =
 * New: embedding generation. List your server's embedding models under Advanced Settings.
+* Fix: saving the connector settings now refreshes the model list. On sites with a persistent object cache, the old list used to stay until the cache expired.
 
 = 1.0.3 =
 * Fix: filter callbacks that forget to return a value no longer break requests. The request data, request headers, model options and model capabilities filters now fall back to the unfiltered value.
