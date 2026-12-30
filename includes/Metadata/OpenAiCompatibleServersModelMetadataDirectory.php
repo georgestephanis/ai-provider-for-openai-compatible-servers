@@ -187,6 +187,10 @@ class OpenAiCompatibleServersModelMetadataDirectory extends AbstractOpenAiCompat
                 }
                 return $models;
             }
+
+            if ($this->embeddingModels()) {
+                return []; // Set up only for embeddings, so don't depend on /models.
+            }
         }
 
         return parent::sendListModelsRequest();

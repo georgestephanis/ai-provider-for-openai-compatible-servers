@@ -18,6 +18,8 @@ includes/Provider/              OpenAiCompatibleServersProvider — extends Abst
 includes/Metadata/              Model metadata directory — lists models from GET {base}/models,
                                 or builds metadata from the manual model list option, then adds the
                                 hand-named embedding models (embedding capability only).
+                                Manual mode with embedding models but no text models skips
+                                /models altogether.
 includes/Models/                Text generation model — extends
                                 AbstractOpenAiCompatibleTextGenerationModel; injects custom
                                 headers, context-length overrides, thinking toggles, and the
