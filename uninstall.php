@@ -21,6 +21,7 @@ if (!defined('WP_UNINSTALL_PLUGIN')) {
         'connectors_ai_openai_compatible_servers_base_url',
         'connectors_ai_openai_compatible_servers_model_mode',
         'connectors_ai_openai_compatible_servers_models',
+        'connectors_ai_openai_compatible_servers_embedding_models',
         'connectors_ai_openai_compatible_servers_context_length',
         'connectors_ai_openai_compatible_servers_disable_thinking',
         'connectors_ai_openai_compatible_servers_headers',

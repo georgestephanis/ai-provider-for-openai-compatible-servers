@@ -20,6 +20,7 @@ Run AI features in WordPress against models on your own hardware. No third-party
 
 * Connect to any OpenAI-compatible base URL, local or remote (defaults to Ollama's `http://localhost:11434/v1`).
 * Autodetect available models from the server's `/models` endpoint, or specify models manually.
+* Embeddings: name your embedding models under Advanced Settings to use the server's `/embeddings` endpoint. Needs an AI Client with embedding support (WordPress 7.2, for example).
 * Setup card on the Connectors settings screen with a one-click connection test.
 * Best-effort detection of the running backend (Ollama, vLLM, or LM Studio), swapping in the brand's name and icon on the connector card once detected.
 * Optional API key (bearer token) for servers that require authentication.
@@ -78,6 +79,9 @@ The Ollama, vLLM, and LM Studio brand icons shown when a server is detected are 
 [LobeHub's lobe-icons](https://github.com/lobehub/lobe-icons), used under the MIT license.
 
 == Changelog ==
+
+= Unreleased =
+* New: embedding generation. List your server's embedding models under Advanced Settings.
 
 = 1.0.3 =
 * Fix: filter callbacks that forget to return a value no longer break requests. The request data, request headers, model options and model capabilities filters now fall back to the unfiltered value.

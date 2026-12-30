@@ -143,6 +143,26 @@ function register_settings(): void
         )
     );
 
+    // Embedding models setting (comma-separated list of models).
+    register_setting(
+        'connectors',
+        'connectors_ai_openai_compatible_servers_embedding_models',
+        array(
+            'type'              => 'string',
+            'label'             => __(
+                'Embedding Models',
+                'ai-provider-for-openai-compatible-servers'
+            ),
+            'description'       => __(
+                'List of models that generate embeddings.',
+                'ai-provider-for-openai-compatible-servers'
+            ),
+            'default'           => '',
+            'show_in_rest'      => true,
+            'sanitize_callback' => 'sanitize_text_field',
+        )
+    );
+
     // Context length setting.
     register_setting(
         'connectors',
@@ -305,6 +325,7 @@ function register_cache_flush_hooks(): void
         'connectors_ai_openai_compatible_servers_api_key',
         'connectors_ai_openai_compatible_servers_model_mode',
         'connectors_ai_openai_compatible_servers_models',
+        'connectors_ai_openai_compatible_servers_embedding_models',
         'connectors_ai_openai_compatible_servers_context_length',
         'connectors_ai_openai_compatible_servers_disable_thinking',
         'connectors_ai_openai_compatible_servers_headers',

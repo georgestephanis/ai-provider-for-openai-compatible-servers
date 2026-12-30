@@ -27,6 +27,8 @@ const baseUrlSettingName = 'connectors_ai_openai_compatible_servers_base_url';
 const modelModeSettingName =
 	'connectors_ai_openai_compatible_servers_model_mode';
 const modelsSettingName = 'connectors_ai_openai_compatible_servers_models';
+const embeddingModelsSettingName =
+	'connectors_ai_openai_compatible_servers_embedding_models';
 const contextLengthSettingName =
 	'connectors_ai_openai_compatible_servers_context_length';
 const disableThinkingSettingName =
@@ -128,6 +130,7 @@ function OpenAiCompatibleServersConnector( { name, description, logo } ) {
 		currentBaseUrl,
 		currentModelMode,
 		currentModels,
+		currentEmbeddingModels,
 		currentContextLength,
 		currentDisableThinking,
 		currentHeaders,
@@ -144,6 +147,7 @@ function OpenAiCompatibleServersConnector( { name, description, logo } ) {
 				currentBaseUrl: undefined,
 				currentModelMode: undefined,
 				currentModels: undefined,
+				currentEmbeddingModels: undefined,
 				currentContextLength: undefined,
 				currentDisableThinking: undefined,
 				currentHeaders: undefined,
@@ -158,6 +162,8 @@ function OpenAiCompatibleServersConnector( { name, description, logo } ) {
 			currentBaseUrl: settings[ baseUrlSettingName ] ?? '',
 			currentModelMode: settings[ modelModeSettingName ] ?? 'autodetect',
 			currentModels: settings[ modelsSettingName ] ?? '',
+			currentEmbeddingModels:
+				settings[ embeddingModelsSettingName ] ?? '',
 			currentContextLength: settings[ contextLengthSettingName ] ?? 0,
 			currentDisableThinking:
 				settings[ disableThinkingSettingName ] ?? false,
@@ -188,6 +194,7 @@ function OpenAiCompatibleServersConnector( { name, description, logo } ) {
 	const [ tempSelectedCheckboxModels, setTempSelectedCheckboxModels ] =
 		useState( [] );
 	const [ tempExtraManualModels, setTempExtraManualModels ] = useState( '' );
+	const [ tempEmbeddingModels, setTempEmbeddingModels ] = useState( '' );
 	const [ tempContextLength, setTempContextLength ] = useState( 0 );
 	const [ tempDisableThinking, setTempDisableThinking ] = useState( false );
 	const [ tempHeaders, setTempHeaders ] = useState( [] );
@@ -216,6 +223,7 @@ function OpenAiCompatibleServersConnector( { name, description, logo } ) {
 			setTempApiKey( currentApiKey );
 			setTempBaseUrl( currentBaseUrl );
 			setTempModelMode( currentModelMode );
+			setTempEmbeddingModels( currentEmbeddingModels );
 			setTempContextLength( currentContextLength );
 			setTempDisableThinking( currentDisableThinking );
 			setTempSupportsImages( currentSupportsImages );
@@ -242,6 +250,7 @@ function OpenAiCompatibleServersConnector( { name, description, logo } ) {
 		currentApiKey,
 		currentBaseUrl,
 		currentModelMode,
+		currentEmbeddingModels,
 		currentContextLength,
 		currentDisableThinking,
 		currentHeaders,
@@ -563,6 +572,7 @@ function OpenAiCompatibleServersConnector( { name, description, logo } ) {
 					[ baseUrlSettingName ]: baseUrlToSave,
 					[ modelModeSettingName ]: modelModeToSave,
 					[ modelsSettingName ]: modelsToSave,
+					[ embeddingModelsSettingName ]: tempEmbeddingModels.trim(),
 					[ contextLengthSettingName ]: contextLengthToSave,
 					[ disableThinkingSettingName ]: disableThinkingToSave,
 					[ headersSettingName ]: headersToSave,
@@ -620,6 +630,7 @@ function OpenAiCompatibleServersConnector( { name, description, logo } ) {
 					[ baseUrlSettingName ]: '',
 					[ modelModeSettingName ]: 'autodetect',
 					[ modelsSettingName ]: '',
+					[ embeddingModelsSettingName ]: '',
 					[ contextLengthSettingName ]: 0,
 					[ disableThinkingSettingName ]: false,
 					[ headersSettingName ]: '[]',
@@ -636,6 +647,7 @@ function OpenAiCompatibleServersConnector( { name, description, logo } ) {
 			setTempModelMode( 'autodetect' );
 			setTempSelectedCheckboxModels( [] );
 			setTempExtraManualModels( '' );
+			setTempEmbeddingModels( '' );
 			setTempContextLength( 0 );
 			setTempDisableThinking( false );
 			setTempHeaders( [] );
@@ -921,6 +933,24 @@ function OpenAiCompatibleServersConnector( { name, description, logo } ) {
 							) }
 						</summary>
 						<VStack spacing={ 4 }>
+							<TextControl
+								__next40pxDefaultSize
+								label={ __(
+									'Embedding models',
+									'ai-provider-for-openai-compatible-servers'
+								) }
+								value={ tempEmbeddingModels }
+								onChange={ setTempEmbeddingModels }
+								placeholder={ __(
+									'e.g., nomic-embed-text',
+									'ai-provider-for-openai-compatible-servers'
+								) }
+								disabled={ isBusy }
+								help={ __(
+									'Optional. Models this server uses for embeddings (search by meaning), separated by commas. They won’t be used to write text.',
+									'ai-provider-for-openai-compatible-servers'
+								) }
+							/>
 							<TextControl
 								type="number"
 								__next40pxDefaultSize

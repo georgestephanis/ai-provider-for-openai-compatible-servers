@@ -1,1 +1,1 @@
-<?php return array('dependencies' => array('@wordpress/connectors'), 'version' => 'bf8933267eb189edbb8b', 'type' => 'module');
+<?php return array('dependencies' => array('@wordpress/connectors'), 'version' => 'c7225bcd6fb657eaf0db', 'type' => 'module');
