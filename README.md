@@ -14,6 +14,7 @@ To test a live connection from Playground you'll need an OpenAI-compatible endpo
 
 - **Any OpenAI-compatible endpoint** — point it at `http://localhost:11434/v1` (Ollama's default) or any other base URL, local or remote.
 - **Model autodetection** — queries the server's `/models` endpoint and registers everything it finds, or lets you hand-pick / manually specify models.
+- **Embeddings** — name your embedding models under Advanced Settings and the AI Client can call the server's `/embeddings` endpoint (needs an AI Client with embedding support, such as WordPress 7.2).
 - **Connectors UI integration** — a full setup card on the WordPress Connectors settings screen with a built-in "Test Credentials" button that lists detected models.
 - **Optional API key** — many local servers don't require one; a bearer token is sent only when configured.
 - **Custom HTTP headers** — for reverse proxies, Cloudflare Access, or other gateways in front of your server.
@@ -44,6 +45,7 @@ All settings are stored as WordPress options (settings group `connectors`) and e
 | `connectors_ai_openai_compatible_servers_api_key` | Bearer token, optional |
 | `connectors_ai_openai_compatible_servers_model_mode` | `autodetect` or `manual` |
 | `connectors_ai_openai_compatible_servers_models` | Comma-separated model IDs (manual mode) |
+| `connectors_ai_openai_compatible_servers_embedding_models` | Comma-separated IDs of embedding models, in either mode; they're only used for embeddings |
 | `connectors_ai_openai_compatible_servers_context_length` | Context length override in tokens (`0` = off) |
 | `connectors_ai_openai_compatible_servers_disable_thinking` | Suppress reasoning blocks on thinking models |
 | `connectors_ai_openai_compatible_servers_headers` | Custom HTTP headers, JSON array of `{key, value}` |

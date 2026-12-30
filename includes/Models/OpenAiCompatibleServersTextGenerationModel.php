@@ -29,6 +29,8 @@ use WordPress\OpenAiCompatibleServersProvider\Provider\OpenAiCompatibleServersPr
  */
 class OpenAiCompatibleServersTextGenerationModel extends AbstractOpenAiCompatibleTextGenerationModel
 {
+    use ConfiguredHeadersTrait;
+
     /**
      * {@inheritDoc}
      *
@@ -36,45 +38,7 @@ class OpenAiCompatibleServersTextGenerationModel extends AbstractOpenAiCompatibl
      */
     protected function createRequest(HttpMethodEnum $method, string $path, array $headers = [], $data = null): Request
     {
-        // Inject custom headers configured in settings, skipping anything that isn't a
-        // syntactically valid HTTP header (guards against CR/LF and other injection attempts).
-        $custom_headers_str = get_option('connectors_ai_openai_compatible_servers_headers', '[]');
-        $custom_headers = json_decode($custom_headers_str, true);
-        if (is_array($custom_headers)) {
-            foreach ($custom_headers as $header) {
-                if (!isset($header['key'], $header['value'])) {
-                    continue;
-                }
-                $key = trim((string) $header['key']);
-                $value = (string) $header['value'];
-                if ('' === $key || !preg_match('/^[!#$%&\'*+\-.^_`|~0-9A-Za-z]+$/', $key)) {
-                    continue;
-                }
-                if (false !== strpos($value, "\r") || false !== strpos($value, "\n")) {
-                    continue;
-                }
-                $headers[$key] = $value;
-            }
-        }
-
-        /**
-         * Filters the HTTP headers for requests to the OpenAI-compatible server.
-         *
-         * @since 1.0.0
-         *
-         * @param array  $headers The HTTP headers array.
-         * @param string $path    The request path (e.g., 'chat/completions').
-         * @param string $method  The HTTP method (e.g. 'POST').
-         */
-        $filtered_headers = apply_filters(
-            'connectors_ai_openai_compatible_servers_request_headers',
-            $headers,
-            $path,
-            $method->value
-        );
-        if (is_array($filtered_headers)) { // Ignore callbacks that forget to return.
-            $headers = $filtered_headers;
-        }
+        $headers = $this->withConfiguredHeaders($headers, $path, $method->value);
 
         if ('chat/completions' === $path && is_array($data)) {
             // Context Length configures the model's context window, not the output length,

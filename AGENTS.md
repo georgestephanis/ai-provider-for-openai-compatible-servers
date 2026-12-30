@@ -16,11 +16,17 @@ includes/autoload.php           Minimal PSR-4 autoloader for WordPress\OpenAiCom
 includes/Provider/              OpenAiCompatibleServersProvider — extends AbstractApiProvider
                                 (from the AI Client SDK); base URL comes from an option.
 includes/Metadata/              Model metadata directory — lists models from GET {base}/models,
-                                or builds metadata from the manual model list option.
+                                or builds metadata from the manual model list option, then adds the
+                                hand-named embedding models (embedding capability only).
+                                Manual mode with embedding models but no text models skips
+                                /models altogether.
 includes/Models/                Text generation model — extends
                                 AbstractOpenAiCompatibleTextGenerationModel; injects custom
                                 headers, context-length overrides, thinking toggles, and the
-                                R1 system-prompt-folding behavior.
+                                R1 system-prompt-folding behavior. Embedding model — POSTs to
+                                {base}/embeddings; its SDK interface only exists in newer AI
+                                Clients, so nothing may load it without that check.
+                                ConfiguredHeadersTrait adds the custom headers for both.
 src/connector-ui.js             JSX source for the Connectors setup card. Compiled by
                                 wp-scripts (see webpack.config.js / babel.config.js) into
                                 build/, which is what gets enqueued.
@@ -41,7 +47,7 @@ readme.txt                      wp.org plugin directory readme.
 - **Core masks connector API keys.** Every `/wp/v2/settings` REST response replaces connector API-key values with a mask like `••••fj39` (`_wp_connectors_mask_api_key()` in core). The JS must never send the mask to a server or save it back (see `isMaskedKey` in `handleSave`), and the `test-connection` REST handler substitutes the stored option when it receives a mask-prefixed key. Core also validates AI-provider keys server-side on save and blanks them if validation fails.
 - **Experimental APIs.** The UI depends on `@wordpress/connectors` `__experimentalRegisterConnector` / `__experimentalConnectorItem`. These can break between WordPress releases; when a WP upgrade breaks the settings card, look here first.
 - **Provider registration is defensive.** `ai-provider-for-openai-compatible-servers.php` no-ops if `WordPress\AiClient\AiClient` doesn't exist, so the plugin activates safely without the AI Client. Keep that guard.
-- **All ten settings** live in the `connectors` settings group with `show_in_rest => true`; the JS saves them through `saveEntityRecord('root', 'site', …)` (the `/wp/v2/settings` endpoint), so any new setting must be registered in PHP *and* wired into the JS temp-state/save/remove handlers *and* added to `uninstall.php`'s cleanup list.
+- **All eleven settings** live in the `connectors` settings group with `show_in_rest => true`; the JS saves them through `saveEntityRecord('root', 'site', …)` (the `/wp/v2/settings` endpoint), so any new setting must be registered in PHP *and* wired into the JS temp-state/save/remove handlers *and* added to `uninstall.php`'s cleanup list.
 - **Option prefix** is `connectors_ai_openai_compatible_servers_`. Changing an option name is a breaking change for existing installs; add migration code if you must.
 - **Cache invalidation**: every `update_option_{setting}` hook calls `flush_models_cache()`. New settings that affect model listing need the same hook. (Note: `update_option_*` does not fire on first `add_option()` — known quirk.)
 - **SSRF surface**: the `openai-compatible-servers/v1/test-connection` REST route and the `http_request_args` filter deliberately set `reject_unsafe_urls = false` so local/LAN servers work. Any change here is security-sensitive: keep the `manage_options` permission callback, and don't widen the URL match.

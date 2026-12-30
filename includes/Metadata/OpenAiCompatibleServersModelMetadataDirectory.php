@@ -23,6 +23,7 @@ use WordPress\AiClient\Providers\Http\Enums\HttpMethodEnum;
 use WordPress\AiClient\Providers\Http\Exception\ResponseException;
 use WordPress\AiClient\Providers\Models\DTO\ModelMetadata;
 use WordPress\AiClient\Providers\Models\DTO\SupportedOption;
+use WordPress\AiClient\Providers\Models\EmbeddingGeneration\Contracts\EmbeddingGenerationModelInterface;
 use WordPress\AiClient\Providers\Models\Enums\CapabilityEnum;
 use WordPress\AiClient\Providers\Models\Enums\OptionEnum;
 use WordPress\AiClient\Providers\OpenAiCompatibleImplementation\AbstractOpenAiCompatibleModelMetadataDirectory;
@@ -60,6 +61,45 @@ class OpenAiCompatibleServersModelMetadataDirectory extends AbstractOpenAiCompat
      * @since 1.0.0
      */
     protected function sendListModelsRequest(): array
+    {
+        // Listed by hand in both modes, because /models doesn't say what a model is for (and some
+        // servers leave embedding models out). They only embed, so they're never picked for text.
+        return array_replace($this->listChatModels(), $this->embeddingModels());
+    }
+
+    /**
+     * Builds metadata for the embedding models named in the settings.
+     *
+     * @since 1.1.0
+     *
+     * @return array<string, ModelMetadata> Map of model ID to model metadata.
+     */
+    private function embeddingModels(): array
+    {
+        if (!interface_exists(EmbeddingGenerationModelInterface::class)) {
+            return []; // This AI Client can't generate embeddings yet.
+        }
+
+        $models = [];
+        $ids = explode(',', (string) get_option('connectors_ai_openai_compatible_servers_embedding_models', ''));
+        foreach (array_filter(array_map('trim', $ids)) as $id) {
+            $models[$id] = new ModelMetadata($id, $id, [CapabilityEnum::embeddingGeneration()], [
+                new SupportedOption(OptionEnum::inputModalities(), [[ModalityEnum::text()]]),
+                new SupportedOption(OptionEnum::dimensions()),
+            ]);
+        }
+
+        return $models;
+    }
+
+    /**
+     * Lists the text generation models: the manual list, or whatever the server reports.
+     *
+     * @since 1.1.0
+     *
+     * @return array<string, ModelMetadata> Map of model ID to model metadata.
+     */
+    private function listChatModels(): array
     {
         $mode = get_option('connectors_ai_openai_compatible_servers_model_mode', 'autodetect');
         if ('manual' === $mode) {
@@ -146,6 +186,10 @@ class OpenAiCompatibleServersModelMetadataDirectory extends AbstractOpenAiCompat
                     );
                 }
                 return $models;
+            }
+
+            if ($this->embeddingModels()) {
+                return []; // Set up only for embeddings, so don't depend on /models.
             }
         }
 
