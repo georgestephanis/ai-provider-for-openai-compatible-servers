@@ -54,11 +54,12 @@ class OpenAiCompatibleServersTextGenerationModel extends AbstractOpenAiCompatibl
             // `thinking` flag and OpenAI's `reasoning_effort`). `max_thinking_tokens` is dropped:
             // it's the least standard of the three and the most likely to trip strict servers'
             // "unknown field" validation, without adding anything `thinking: false` doesn't
-            // already convey.
+            // already convey. The effort must be 'none': servers that check the settings against
+            // each other reject any other effort combined with `enable_thinking: false`.
             $disable_thinking = (bool) get_option('connectors_ai_openai_compatible_servers_disable_thinking', false);
             if ($disable_thinking) {
                 $data['thinking'] = false;
-                $data['reasoning_effort'] = 'low';
+                $data['reasoning_effort'] = 'none';
                 $data['chat_template_kwargs'] = [
                     'enable_thinking' => false,
                 ];
